@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Relay · Load balancer</title><link rel="stylesheet" href="css/style.css"><script defer src="js/app.js"></script></head>
+<body><header><div><strong><span class="mark">⇶</span> Relay</strong><span class="sep">/</span> Load balancer</div><a href="/docs">API docs ↗</a></header>
+<main><div class="top"><h1>Traffic overview</h1><span id="live" role="status">Connecting…</span></div>
+<div class="grid"><section class="control"><h2>Send traffic</h2>
+<label>Routing algorithm<select id="policy"><option value="round-robin">Round robin</option><option value="weighted">Weighted round robin</option><option value="least-connections">Least connections</option><option value="ip-hash">IP hash</option></select></label>
+<p id="hint"></p>
+<label>Backend delay <output id="delay">150 ms</output><input type="range" min="0" max="1500" step="50" value="150" id="speed"></label>
+<div class="actions"><button id="one">Send 1</button><button id="burst">Send 12 requests ↗</button></div>
+<small id="result" role="status">Requests use GET /proxy/hello</small></section>
+<section class="map"><div class="top"><h2>Server pool</h2><span id="ready"></span></div>
+<div class="diagram"><div class="gateway"><b>⇶</b>Proxy<small>:8003</small></div>
+<svg viewBox="0 0 100 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 150 H25 Q45 150 45 130 V70 Q45 50 65 50 H100"/><path d="M0 150 H100"/><path d="M0 150 H25 Q45 150 45 170 V230 Q45 250 65 250 H100"/></svg>
+<div id="nodes"></div></div></section></div>
+<section class="numbers"><div>Requests<b id="requests">0</b></div><div>Successful<b id="success">0</b></div><div>Errors<b id="errors">0</b></div><div>In flight<b id="active">0</b></div></section>
+<section><h2>Recent requests</h2><table><thead><tr><th>Upstream route</th><th>HTTP status</th><th>Duration</th></tr></thead><tbody></tbody></table><p id="empty">Send traffic to see where each request goes.</p></section>
+</main></body></html>
